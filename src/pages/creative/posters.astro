@@ -20,11 +20,11 @@ const R2_BASE_URL = "https://pub-572ebe461d354c81b241244275f0b4f2.r2.dev"
       {posters.map((poster) => (
         <button
           class="poster-card lightbox-trigger"
-          data-img={`${R2_BASE_URL}/posters/${poster.image}`}
+          data-img={`${R2_BASE_URL}/posters/${encodeURIComponent(poster.image)}`}
           data-title={poster.title}
         >
           <img
-            src={`${R2_BASE_URL}/posters/${poster.image}`}
+            src={`${R2_BASE_URL}/posters/${encodeURIComponent(poster.image)}`}
             alt={poster.title}
             loading="lazy"
           />
@@ -44,30 +44,43 @@ const R2_BASE_URL = "https://pub-572ebe461d354c81b241244275f0b4f2.r2.dev"
       <img id="lightbox-img" src="" alt="" />
     </div>
 
-    <script>
-      const lightbox = document.getElementById("lightbox");
-      const lightboxImg = document.getElementById("lightbox-img");
-      const closeBtn = document.getElementById("lightbox-close");
+    
+<script>
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.querySelector<HTMLImageElement>("#lightbox-img");
+  const closeBtn = document.getElementById("lightbox-close");
 
-      document.querySelectorAll(".lightbox-trigger").forEach((card) => {
-        card.addEventListener("click", () => {
-          const src = card.dataset.img;
+  document.querySelectorAll<HTMLButtonElement>(".lightbox-trigger").forEach((card) => {
+    card.addEventListener("click", () => {
+      const src = card.dataset.img;
 
-          lightboxImg.src = src;
-          lightbox.classList.add("active");
-        });
-      });
+      if (!src || !lightboxImg || !lightbox) return;
 
-      closeBtn?.addEventListener("click", () => {
-        lightbox.classList.remove("active");
-      });
+      lightboxImg.src = src;
+      lightboxImg.alt = card.dataset.title || "";
+      lightbox.classList.add("active");
+    });
+  });
 
-      lightbox?.addEventListener("click", (e) => {
-        if (e.target === lightbox) {
-          lightbox.classList.remove("active");
-        }
-      });
-    </script>
+  function closeLightbox() {
+    lightbox?.classList.remove("active");
+  }
+
+  closeBtn?.addEventListener("click", closeLightbox);
+
+  lightbox?.addEventListener("click", (e) => {
+    if (e.target === lightbox) {
+      closeLightbox();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeLightbox();
+    }
+  });
+</script>
+
 
   </main>
 </BaseLayout>

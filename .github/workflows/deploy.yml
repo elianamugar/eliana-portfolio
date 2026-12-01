@@ -32,7 +32,7 @@ jobs:
       - name: Install rclone
         run: sudo apt-get update && sudo apt-get install -y rclone
 
-      - name: Discover photography albums
+      - name: Discover photography albums and posters
         env:
           RCLONE_CONFIG_R2_TYPE: s3
           RCLONE_CONFIG_R2_PROVIDER: Cloudflare
@@ -40,7 +40,9 @@ jobs:
           RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           RCLONE_CONFIG_R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
           RCLONE_CONFIG_R2_REGION: auto
-        run: node scripts/generate-photo-data-from-r2.mjs
+        run: |
+          node scripts/generate-photo-data-from-r2.mjs
+          node scripts/generate-poster-data-from-r2.mjs
 
       - run: node scripts/generate-media-feed.mjs
 
