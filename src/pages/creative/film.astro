@@ -31,12 +31,23 @@ const filmThumbnails: Record<string, string> = {
     "third-world-liberation-strikes.png",
 };
 
-const films = [
+type Film = {
+  title: string;
+  year: string;
+  type: string;
+  role: string;
+  director?: string;
+  description: string | null;
+  url: string | null;
+};
+
+const films: Film[] = [
   {
     title: "Pyarellal Universe",
     year: "2025",
     type: "Short Film",
     role: "Editor",
+    director: "Rik Roy",
     description: "A socially inept man tries to leverage technology to find love.",
     url: "https://youtu.be/43_brZDkySo?si=98CNRkv3QvEtftuP",
   },
@@ -45,6 +56,7 @@ const films = [
     year: "2024",
     type: "Short Film",
     role: "Editor",
+    director: "Alberto Aizenman",
     description: "Fred commits to his method, while Lauren is left to deal with it.",
     url: "https://youtu.be/q5yF0agc6OI",
   },
@@ -53,6 +65,7 @@ const films = [
     year: "2024",
     type: "Short Film",
     role: "Colorist",
+    director: "Bay Tamboury",
     description: "Nico, on the verge of losing his temporary housing, debates what it means to be a houseless college student.",
     url: null,
   },
@@ -69,6 +82,7 @@ const films = [
     year: "2024",
     type: "Short Film",
     role: "Colorist, Sound Designer",
+    director: "Sanjana Kumar",
     description: "A New Yorker navigates his way through local crimes, but he discovers darkness lurking within.",
     url: null,
   },
@@ -77,6 +91,7 @@ const films = [
     year: "2024",
     type: "Short Film",
     role: "Editor",
+    director: "Esha More",
     description: "A lighthearted dramedy about Vaishali, a young South Asian immigrant, who struggles to find stability as her family prepares to move out of her childhood home in America.",
     url: "https://youtu.be/reDzbGnTDcw?si=guFP9Tlog5yuKVC7",
   },
@@ -85,6 +100,7 @@ const films = [
     year: "2023",
     type: "Short Film",
     role: "Editor",
+    director: "Ryan Herh",
     description: "When a grandfather meets his grandson for the first time, he must find a way to connect with him despite their generational trauma.",
     url: null,
   },
@@ -93,6 +109,7 @@ const films = [
     year: "2023",
     type: "Short Film",
     role: "Editor",
+    director: "Christine An",
     description: "An Asian-American dancer is forced to confront her trauma in the wake of her immigrant mother's death.",
     url: "https://youtu.be/z-gEkUiXnRw",
   },
@@ -101,6 +118,7 @@ const films = [
     year: "2023",
     type: "Short Film",
     role: "Editor",
+    director: "Alex Shores",
     description: "When a single father loses his job, he must find a way to pay for his daughter's heart surgery while struggling through the challenges of parenthood.",
     url: "https://youtu.be/ktAGSGvW71M",
   },
@@ -108,6 +126,7 @@ const films = [
     title: "Miss Fortune",
     year: "2022",
     type: "Short Film",
+    director: "Ellie Pink",
     role: "Editor, Sound Designer, Production Sound Mixer, Executive Producer",
     description: "A young queer girl is entered into an eerie beauty pageant, of unknown stakes, that ultimately turns against her.",
     url: "https://vimeo.com/803135866?fl=pl&fe=sh",
@@ -117,6 +136,7 @@ const films = [
     year: "2022",
     type: "Short Film",
     role: "Producer, Editor, Sound Designer",
+    director: "Sam Amado Mejia",
     description: "A pregnant woman obsessed with eating salt has dinner with her brother.",
     url: "https://vimeo.com/827436838?fl=pl&fe=sh",
   },
@@ -125,6 +145,7 @@ const films = [
     year: "2022",
     type: "Short Film",
     role: "Writer",
+    director: "Pablo Barrera",
     description: "As mobster Teddy enjoys his average Wednesday evening off, two guests happen to stop by: one that was invited and one who definitely wasn't.",
     url: "https://youtu.be/c4YHmkP7lcA",
   },
@@ -133,6 +154,7 @@ const films = [
     year: "2022",
     type: "Short Film",
     role: "Editor, Sound Designer, Production Sound Mixer, Executive Producer",
+    director: "Elle Misko",
     description: "Two co-workers plot their boss' murder in the break room.",
     url: "https://youtu.be/05JkXfp9OKc",
   },
@@ -141,6 +163,7 @@ const films = [
     year: "2022",
     type: "Short Film",
     role: "Editor, Colorist, Production Sound Mixer",
+    director: "Alex Shores",
     description: "Sal confronts his past and his PTSD.",
     url: "https://youtu.be/NKo4IDqRMs8",
   },
@@ -157,6 +180,7 @@ const films = [
     year: "2023",
     type: "Short Film",
     role: "Editor, Sound Designer, Cam Op",
+    director: "Sam Amado Mejia, Owen Smith",
     description: "A girl packs her boxes until a stranger comes along and becomes a distraction.",
     url: "https://youtu.be/4VPlRGBLIKU",
   },
@@ -229,6 +253,7 @@ const films = [
     year: "2023",
     type: "Short Film",
     role: "'Bear', Gaffer",
+    director: "Sam Amado Mejia",
     description: "A boy engages in an intense match of poker with an unlikely opponent.",
     url: "https://youtu.be/feKDy7rkDAM",
   },
@@ -347,6 +372,12 @@ const sortedFilms = films.sort(
               </div>
 
               <h2>{film.title}</h2>
+
+              {film.director?.trim() && (
+                <p class="film-director">
+                  Directed by {film.director}
+                </p>
+              )}
 
               <p class="film-role">{film.role}</p>
 
@@ -593,6 +624,17 @@ const sortedFilms = films.sort(
     margin: 0;
   }
 
+  /* Director credits */
+
+  .film-card .film-details p.film-director {
+    font-family: "Inter", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--film-description);
+    margin: 0;
+  }
+  
   /* Production credits */
 
   .film-card .film-details p.film-role {
