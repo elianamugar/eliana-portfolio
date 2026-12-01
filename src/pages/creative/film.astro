@@ -1,5 +1,35 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+const R2_FILM_URL =
+  "https://pub-572ebe461d354c81b241244275f0b4f2.r2.dev/films";
+
+const filmThumbnails: Record<string, string> = {
+  "Pyarellal Universe": "pyarellal-thumbnail.png",
+  "Method Man": "method-man-thumbnail.png",
+  "ABC": "abc-thumbnail.png",
+  "Boxes": "boxes-thumbnail.png",
+  "At What Cost": "at-what-cost-thumbnail.png",
+  "Heartbeat by Heartbeat": "hbh-thumbnail.png",
+  "Miss Fortune": "miss-fortune-thumbnail.png",
+  "Antidote": "antidote-thumbnail.png",
+  "Teddy's Day Off": "teddys-day-off-thumbnail.png",
+  "Premeditated": "premeditated-thumbnail.png",
+  "Finding Farewell": "finding-farewell-thumbnail.png",
+  "Day of Judgment": "day-of-judgment-thumbnail.png",
+  "Boxing Day": "boxing-day-thumbnail.png",
+  "Birthday Bash": "birthday-bash-thumbnail.png",
+  "Truth Serum": "truth-serum-thumbnail.png",
+  "2023 Recap": "2023-thumbnail.png",
+  "2022 Recap": "2022-thumbnail.png",
+  "Portland Documentary": "portland-documentary-thumbnail.png",
+  "Red Bull Parody": "red-bull-commercial-parody-thumbnail.png",
+  "London Summer 2022": "london-summer-2022-thumbnail.png",
+  "Fun and Games": "fun-and-games-thumbnail.png",
+  "Art Lost and Found: The Nazis' Decimation of Culture":
+    "art-lost-and-found-thumbnail.png",
+  "Third World Liberation Strikes":
+    "third-world-liberation-strikes.png",
+};
 
 const films = [
   {
@@ -225,45 +255,519 @@ const sortedFilms = films.sort(
 );
 ---
 
+
 <BaseLayout title="Film & Video | Eliana Mugar">
-  <main class="section-page">
-    <a href="/creative" class="back-link">← Creative Portfolio</a>
+  <main class="section-page film-page">
+    <a href="/creative" class="back-link">
+      ← Creative Portfolio
+    </a>
 
     <section class="creative-hero">
       <h1 class="creative-title">
         FILM & VIDEO
       </h1>
-
     </section>
+    <div class="film-toolbar">
+  <div class="film-filters" role="group" aria-label="Filter projects">
+    <button class="film-filter active" data-filter="all" aria-pressed="true">
+      All projects
+    </button>
+    <button class="film-filter" data-filter="short film" aria-pressed="false">
+      Short films
+    </button>
+    <button class="film-filter" data-filter="short doc" aria-pressed="false">
+      Documentaries
+    </button>
+    <button class="film-filter" data-filter="video" aria-pressed="false">
+      Videos
+    </button>
+    <button class="film-filter" data-filter="other" aria-pressed="false">
+      Other
+    </button>
+  </div>
 
+  <span class="film-count" aria-live="polite">
+    {sortedFilms.length} projects
+  </span>
+</div>
     <section class="film-list">
-      {sortedFilms.map((film) => {
+      {sortedFilms.map((film, index) => {
         const CardTag = film.url ? "a" : "article";
+        const thumbnail = filmThumbnails[film.title];
 
         return (
           <CardTag
             href={film.url || undefined}
-            class="film-card"
+            class="film-card film-card-visual"
             target={film.url ? "_blank" : undefined}
-            rel={film.url ? "noreferrer" : undefined}
+            rel={film.url ? "noopener noreferrer" : undefined}
+            data-type={film.type.toLowerCase()}
           >
-            <div class="film-meta">
-              <span>{film.year}</span>
-              <span>{film.type}</span>
+            <div class="film-thumbnail">
+
+              <div class="film-placeholder">
+                <svg
+                  width="30"
+                  height="30"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.2"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4" />
+                </svg>
+
+                <span class="placeholder-title">
+                  {film.title}
+                </span>
+
+                <span class="placeholder-meta">
+                  {film.type} · {film.year}
+                </span>
+              </div>
+
+              {thumbnail && (
+                <img
+                  src={`${R2_FILM_URL}/${encodeURIComponent(thumbnail)}`}
+                  alt={`${film.title} thumbnail`}
+                  loading={index < 2 ? "eager" : "lazy"}
+                  decoding="async"
+                  onerror="this.style.display='none'"
+                />
+              )}
+
             </div>
 
-            <div>
-              <h2>{film.title}</h2>
-              <p class="film-role">{film.role}</p>
-              <p>{film.description}</p>
+            <div class="film-details">
+              <div class="film-meta">
+                <span>{film.year}</span>
+                <span>{film.type}</span>
+              </div>
 
-              {film.url && (
-                <span class="film-link">View project →</span>
+              <h2>{film.title}</h2>
+
+              <p class="film-role">{film.role}</p>
+
+              {film.description && (
+                <p class="film-description">
+                  {film.description}
+                </p>
+              )}
+
+              {film.url ? (
+                <span class="film-link">
+                  View project →
+                </span>
+              ) : (
+                <span class="film-unavailable">
+                  Not publicly available
+                </span>
               )}
             </div>
+
           </CardTag>
         );
       })}
     </section>
   </main>
 </BaseLayout>
+
+<script>
+  const filters = document.querySelectorAll<HTMLButtonElement>(
+    ".film-filter"
+  );
+
+  const cards = document.querySelectorAll<HTMLElement>(
+    ".film-card-visual"
+  );
+
+  const count = document.querySelector(".film-count");
+
+  filters.forEach((button) => {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.filter;
+
+      filters.forEach((item) => {
+        item.classList.toggle("active", item === button);
+        item.setAttribute(
+          "aria-pressed",
+          String(item === button)
+        );
+      });
+
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const type = card.dataset.type || "";
+
+        const matches =
+          filter === "all" ||
+          type === filter ||
+          (
+            filter === "other" &&
+            !["short film", "short doc", "video"].includes(type)
+          );
+
+        card.hidden = !matches;
+
+        if (matches) visible++;
+      });
+
+      if (count) {
+        count.textContent =
+          `${visible} ${visible === 1 ? "project" : "projects"}`;
+      }
+    });
+  });
+</script>
+
+<style>
+  .section-page.film-page {
+    max-width: 1440px;
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 2rem;
+
+    --film-title: #ebdbb2;
+    --film-credit: #d8a657;
+    --film-description: #bdae93;
+    --film-accent: #a9b665;
+    --film-background: #202324;
+  }
+
+  /* Light mode palette */
+
+  :global([data-theme="light"]) .film-page {
+    --film-title: #3c3836;
+    --film-credit: #986801;
+    --film-description: #665c54;
+    --film-accent: #626e27;
+    --film-background: #fffaF2;
+  }
+
+  /* Film grid */
+
+  .film-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    padding-bottom: 4rem;
+    align-items: stretch;
+  }
+
+  /* Film cards */
+
+  .film-card.film-card-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.65rem;
+    min-width: 0;
+    min-height: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--film-background);
+    text-decoration: none;
+    color: var(--film-title);
+
+    transition:
+      transform 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  a.film-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--film-accent);
+  }
+
+  /* Thumbnails */
+
+  .film-thumbnail {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #1d2021;
+    flex-shrink: 0;
+  }
+
+  .film-thumbnail img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+
+  a.film-card:hover .film-thumbnail img {
+    transform: scale(1.035);
+  }
+
+  /* Missing thumbnail template */
+
+  .film-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    text-align: center;
+    color: #928374;
+
+    background: radial-gradient(
+      ellipse at center,
+      #34312c,
+      #1d2021
+    );
+
+    border: 1px solid #504945;
+    border-radius: 4px;
+  }
+
+  .placeholder-title {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: #ebdbb2;
+  }
+
+  .placeholder-meta {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #a89984;
+  }
+
+  /* Film details */
+
+  .film-details {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.45rem;
+    padding: 0.1rem 0.2rem 0.3rem;
+    min-width: 0;
+  }
+
+  /* Year and project type */
+
+  .film-card .film-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--film-accent);
+  }
+
+  .film-meta span + span::before {
+    content: "·";
+    margin-right: 0.45rem;
+  }
+
+  /* Film title */
+
+  .film-card .film-details h2 {
+    font-family: "Inter", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    color: var(--film-title);
+    margin: 0;
+  }
+
+  /* Production credits */
+
+  .film-card .film-details p.film-role {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--film-credit);
+    margin: 0;
+  }
+
+  /* Film description */
+
+  .film-card .film-details p.film-description {
+    font-family: "Inter", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--film-description);
+    margin: 0;
+  }
+
+  /* Project link */
+
+  .film-card .film-details .film-link {
+    display: block;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.7rem;
+    color: var(--film-accent);
+    margin-top: auto;
+    padding-top: 0.4rem;
+  }
+
+  /* Responsive layout */
+
+  @media (max-width: 1200px) {
+    .film-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 900px) {
+    .film-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 550px) {
+    .film-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .section-page.film-page {
+      padding-inline: 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .film-card,
+    .film-thumbnail img {
+      transition: none;
+    }
+
+    a.film-card:hover,
+    a.film-card:hover .film-thumbnail img {
+      transform: none;
+    }
+  }
+
+  /* Compact hero */
+
+.film-page .creative-hero {
+  padding-top: 2.5rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 0;
+}
+
+/* Project toolbar */
+
+.film-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.film-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.film-filter {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 400;
+  padding: 0.45rem 0.75rem;
+
+  color: var(--film-description);
+  background: transparent;
+
+  border: 1px solid var(--border);
+  border-radius: 4px;
+
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.film-filter:hover {
+  color: var(--film-accent);
+  border-color: var(--film-accent);
+}
+
+.film-filter.active {
+  color: var(--film-accent);
+  border-color: var(--film-accent);
+
+  background: color-mix(
+    in srgb,
+    var(--film-accent) 10%,
+    transparent
+  );
+}
+
+.film-filter:focus-visible {
+  outline: 2px solid var(--film-accent);
+  outline-offset: 3px;
+}
+
+/* Project count */
+
+.film-count {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.7rem;
+  color: var(--film-description);
+}
+
+/* Hide filtered cards */
+
+.film-card[hidden] {
+  display: none !important;
+}
+
+/* Unavailable projects */
+
+.film-unavailable {
+  display: block;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.7rem;
+  color: var(--film-description);
+  opacity: 0.75;
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 550px) {
+  .film-page .creative-hero {
+    padding-top: 1.5rem;
+    padding-bottom: 1rem;
+  }
+
+  .film-toolbar {
+    gap: 0.75rem;
+  }
+
+  .film-filter {
+    font-size: 0.65rem;
+    padding: 0.4rem 0.6rem;
+  }
+}
+</style>
