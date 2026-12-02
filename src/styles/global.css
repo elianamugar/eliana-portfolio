@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap');
+
 :root {
   color-scheme: dark;
 
@@ -245,12 +247,12 @@ h1 {
 
 .creative-grid {
   display: grid;
-  justify-content: center;
-  align-items: start;
-  grid-template-columns: repeat(3, 360px);
+  grid-template-columns: 3fr 2fr;
+  grid-template-rows: repeat(6, minmax(0, 1fr));
   gap: 1.5rem;
-  margin-top: 4rem;
-  width: fit-content;
+  width: 100%;
+  max-width: 1000px;
+  aspect-ratio: 1.45 / 1;
   margin: 4rem auto 0;
 }
 
@@ -419,6 +421,10 @@ h1 {
     radial-gradient(circle at 20% 70%, #5f4c7c, transparent 35%),
     radial-gradient(circle at 75% 30%, #665b32, transparent 40%),
     #151515;
+}
+
+.screenwriting-card::before {
+  background: #454b36;
 }
 
 @media (max-width: 800px) {
@@ -2473,31 +2479,55 @@ h1 {
 .creative-grid .creative-card {
   opacity: 1;
   filter: grayscale(0);
-  aspect-ratio: 3 / 2 !important;
+  aspect-ratio: auto !important;
   min-height: 0 !important;
-  height: auto;
-  width: 360px;
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
   transition:
     opacity 0.55s ease,
     filter 0.55s ease,
     transform 0.25s ease;
 }
 
+.creative-grid .photography-card {
+  grid-column: 1;
+  grid-row: 1 / 4;
+}
+
+.creative-grid .creative-film-card {
+  grid-column: 1;
+  grid-row: 4 / 7;
+}
+
+.creative-grid .posters-card {
+  grid-column: 2;
+  grid-row: 1 / 6;
+}
+
+.creative-grid .screenwriting-card {
+  grid-column: 2;
+  grid-row: 6 / 7;
+}
+
+.creative-grid .posters-card img {
+  object-fit: contain;
+}
+
+:root .creative-grid .screenwriting-card h2 {
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: clamp(1rem, 2vw, 1.6rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: #ebdbb2;
+  text-shadow: none;
+}
+
 .creative-grid .creative-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.creative-grid .posters-card {
-  aspect-ratio: 2 / 3 !important;
-  width: 260px;
-  justify-self: center;
-}
-
-.creative-grid .photography-card,
-.creative-grid .creative-film-card {
-  margin-top: 60px;
 }
 
 .poster-card {
@@ -2739,4 +2769,104 @@ h1 {
     width: 38px;
     height: 56px;
   }
+}
+
+@media (max-width: 800px) {
+  .creative-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    aspect-ratio: auto;
+    max-width: 500px;
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .creative-grid .creative-card {
+    grid-column: auto;
+    grid-row: auto;
+    height: auto;
+    aspect-ratio: 3 / 2 !important;
+  }
+
+  .creative-grid .posters-card {
+    aspect-ratio: 2 / 3 !important;
+    width: 75%;
+    justify-self: center;
+  }
+
+  .creative-grid .screenwriting-card {
+    aspect-ratio: 4 / 1 !important;
+  }
+}
+
+/* Creative landing — single-screen desktop layout */
+
+@media (min-width: 801px) {
+  .creative-landing {
+    padding-top: 0.5rem;
+    padding-bottom: 1rem;
+  }
+
+  .creative-landing .creative-hero {
+    margin: 0;
+    padding: 0.5rem 0;
+  }
+
+  .creative-landing .creative-title {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .creative-landing .creative-grid {
+  width: min(100%, 1280px, 65vw);
+  max-width: none;
+  height: 66dvh;
+  aspect-ratio: auto;
+  grid-template-columns: minmax(0, 1fr) calc(36dvh);
+  margin: 0.75rem auto 0;
+  gap: clamp(0.6rem, 1.5vh, 1.25rem);
+}
+
+  .creative-landing .creative-card {
+    padding: 0.75rem;
+    border-radius: 20px;
+  }
+
+  .creative-landing .creative-dropdown-section {
+  width: min(100%, 1280px, 65vw);
+  margin: 1.25rem auto 0;
+  padding-top: 0;
+}
+
+  .creative-landing .creative-dropdown-row {
+    margin-bottom: 1rem;
+  }
+}
+
+@media (min-width: 801px) {
+  .creative-landing .creative-grid {
+    align-items: stretch;
+  }
+
+  .creative-landing .creative-grid .creative-card {
+    height: auto;
+    align-self: stretch;
+    margin: 0;
+  }
+
+  .creative-landing .creative-film-card {
+    grid-row: 4 / 7;
+  }
+
+  .creative-landing .screenwriting-card {
+    grid-row: 6 / 7;
+  }
+}
+
+.creative-grid .screenwriting-card:not(:hover) {
+  border-color: transparent;
+}
+
+:root .creative-grid .screenwriting-card h2 {
+  color: #ebdbb2;
+  text-shadow: none;
 }
