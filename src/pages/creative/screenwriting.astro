@@ -1,6 +1,17 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { screenplays, screenplayEmail } from "../../data/screenplays";
+const artworkDates: Record<string, string> = {
+  "Vagabonds": "1886",
+  "She's Got A Way": "c. 1510",
+  "SMOKESCREEN": "c. 1818",
+  "Slim Pickings": "c. 1612–13",
+};
+function artworkLabel(script: (typeof screenplays)[number]) {
+  const [rawTitle, artist] = (script.artCredit || "").split(" — ");
+  const date = rawTitle.match(/\s\((\d{4})\)$/);
+  return { title: rawTitle.replace(/\s\(\d{4}\)$/, ""), artist, date: date?.[1] || artworkDates[script.title] };
+}
 const formats = [{ key: "all", label: "All Works" }, { key: "Feature", label: "Features" }, { key: "Short", label: "Shorts" }];
 const statuses = [{ key: "all", label: "All Statuses" }, ...["Completed", "In Review", "In Development", "Concept", "Produced", "Archived"].map(key => ({ key, label: key }))];
 function requestLink(title: string) {
@@ -32,11 +43,14 @@ function requestLink(title: string) {
       <div class="screenplay-list">
         {screenplays.map(script => (
           <article class="screenplay-card" data-format={script.format} data-status={script.status}>
-                {script.poster && <figure class="screenplay-art"><img class="screenplay-poster" src={script.poster} alt={`${script.title} concept poster`} loading="lazy" /><figcaption>Concept artwork</figcaption></figure>}
+                <figure class="screenplay-art">
+                  {script.poster && <a class="screenplay-art-link" href={script.poster} target="_blank" rel="noopener noreferrer" aria-label={`View image for ${script.title}`}><img class="screenplay-poster" src={script.poster} alt={`Visual reference for ${script.title}`} loading="lazy" decoding="async" /></a>}
+                  <figcaption hidden={!script.filmUrl && !script.artCredit}>{script.filmUrl ? <span>Film still</span> : script.artCredit && <><cite>{artworkLabel(script).title}</cite><span>{[artworkLabel(script).artist, artworkLabel(script).date].filter(Boolean).join(", ")}</span></>}</figcaption>
+                </figure>
                 <div class="screenplay-details">
                   <div class="screenplay-header">
                     <div>
-                      <p class="screenplay-meta">{[script.format, script.genre, script.year, script.pages ? `${script.pages} pages` : null].filter(Boolean).join(" · ")}</p>
+                      <p class="screenplay-meta">{[script.format, script.genre].filter(Boolean).join(" · ")}<span class="screenplay-meta-secondary">{[script.year, script.pages ? `${script.pages} pages` : null].filter(Boolean).map(value => ` · ${value}`).join("")}</span></p>
                       <h3>{script.title}</h3>
                     </div>
                     <span class:list={["screenplay-status", {"status-muted": ["Archived", "Concept", "In Development"].includes(script.status)}]}>{script.status}</span>
@@ -60,6 +74,8 @@ function requestLink(title: string) {
       </div>
       <p id="catalogue-empty" hidden>No screenplays match these filters.</p>
     </section>
+    <dialog id="art-viewer" aria-label="Enlarged artwork"><button type="button" aria-label="Close artwork">×</button><img alt="" /></dialog>
+    <p class="art-disclaimer">Visual inspirations are reference works by their respective artists, not original screenplay posters.</p>
     <footer class="writing-footer">Screenplays are available upon request where indicated. All rights reserved.</footer>
   </main>
 </BaseLayout>
@@ -93,6 +109,19 @@ function requestLink(title: string) {
   formatButtons.forEach(button => button.addEventListener("click", () => { format = button.dataset.formatFilter ?? "all"; update(); }));
   statusButtons.forEach(button => button.addEventListener("click", () => { status = button.dataset.statusFilter ?? "all"; update(); }));
   update();
+  const viewer = document.querySelector<HTMLDialogElement>("#art-viewer");
+  const viewerImage = viewer?.querySelector<HTMLImageElement>("img");
+  document.querySelectorAll<HTMLAnchorElement>(".screenplay-art-link").forEach(link => {
+    link.addEventListener("click", event => {
+      if (!viewer || !viewerImage || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      viewerImage.src = link.href;
+      viewerImage.alt = link.querySelector("img")?.alt || "Artwork";
+      viewer.showModal();
+    });
+  });
+  viewer?.querySelector("button")?.addEventListener("click", () => viewer.close());
+  viewer?.addEventListener("click", event => { if (event.target === viewer) viewer.close(); });
 </script>
 <style>
   .section-page.screenwriting-page { max-width:1100px; width:100%; margin-inline:auto; padding-inline:2rem; box-sizing:border-box; --writing-title:#ebdbb2; --writing-text:#bdae93; --writing-accent:#a9b665; --writing-gold:#d8a657; --writing-muted:#a89984; --writing-card:#202324; }
@@ -195,14 +224,14 @@ function requestLink(title: string) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: subgrid;
-    grid-row: span 6;
+    grid-row: span 7;
     row-gap: .4rem;
   }
 
   .screenplay-details {
     display: grid;
     grid-template-rows: subgrid;
-    grid-row: span 6;
+    grid-row: 2 / span 6;
     row-gap: .4rem;
   }
 
@@ -250,4 +279,84 @@ function requestLink(title: string) {
   }
 }
 
+  /* Visual inspirations: consistent display area, uncropped artwork. */
+  .screenplay-art { grid-row: 1; width: 100%; min-width: 0; margin: 0; flex: none; }
+  .screenplay-art-link { display: grid; place-items: center; width: 100%; height: clamp(180px, 24vw, 310px); background: color-mix(in srgb, var(--writing-card) 75%, var(--bg-deep)); border-radius: 4px; cursor: zoom-in; }
+  .screenplay-art .screenplay-poster { width: 100%; height: 100%; min-height: 0; aspect-ratio: auto; object-fit: contain; }
+  .screenplay-art figcaption { font: .65rem/1.5 "IBM Plex Mono", monospace; color: var(--writing-muted); margin: .4rem 0 .2rem; }
+  .screenplay-art-link:focus-visible { outline: 2px solid var(--writing-accent); outline-offset: 3px; }
+  .art-disclaimer { text-align: center; color: var(--writing-muted); font: .68rem/1.6 "IBM Plex Mono", monospace; }
+  #art-viewer { background: #141617; border: 1px solid #665c54; border-radius: 8px; padding: 2.5rem 1rem 1rem; max-width: 95vw; max-height: 95dvh; }
+  #art-viewer::backdrop { background: rgba(0,0,0,.88); }
+  #art-viewer img { display: block; max-width: 88vw; max-height: 83dvh; object-fit: contain; }
+  #art-viewer button { position: absolute; right: .5rem; top: .15rem; background: transparent; color: #ebdbb2; border: 0; font-size: 2rem; cursor: pointer; }
+  @media (max-width: 760px) {
+    .screenplay-card { flex-direction: column; }
+    .screenplay-details { width: 100%; }
+    .screenplay-art-link { height: clamp(200px, 65vw, 330px); }
+  }
+
+  /* Borderless editorial gallery */
+  .screenplay-list { column-gap: clamp(2rem, 5vw, 4.5rem); row-gap: .55rem; }
+  .screenplay-card, .screenplay-card:hover {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 1rem 0 2.5rem;
+  }
+  .screenplay-art { margin: 0 0 .8rem; }
+  .screenplay-art-link {
+    background: transparent;
+    border-radius: 0;
+    height: auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .screenplay-art .screenplay-poster {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 320px;
+    border-radius: 0;
+    object-fit: contain;
+  }
+  .screenplay-art figcaption { text-align: center; margin-top: .65rem; font-size: .62rem; }
+  .screenplay-details { min-width: 0; }
+  @media (min-width: 761px) {
+    .screenplay-art { align-self: end; }
+  }
+  @media (max-width: 760px) {
+    .screenplay-list { grid-auto-rows: auto; row-gap: 1.5rem; }
+    .screenplay-card { padding: .75rem 0 1.5rem; }
+    .screenplay-art .screenplay-poster { max-height: 300px; }
+  }
+  /* Compact literary catalogue — natural text flow */
+  .screenplay-list { column-gap: clamp(1.75rem, 3vw, 3rem); row-gap: .5rem; grid-auto-rows: auto; }
+  .screenplay-card, .screenplay-card:hover {
+    display: grid; grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+    grid-template-rows: auto; grid-row: auto; column-gap: 1.25rem;
+    align-items: stretch; padding: 1.25rem 0; border: 0;
+    border-bottom: 1px solid var(--border); background: transparent;
+  }
+  .screenplay-art { grid-column: 1; grid-row: 1; align-self: start; width: 100%; margin: 0; }
+  .screenplay-art-link { justify-content: flex-start; align-items: flex-start; height: auto; }
+  .screenplay-art .screenplay-poster { width: 100%; height: auto; max-height: 240px; object-fit: contain; object-position: top left; }
+  .screenplay-art figcaption { text-align: left; margin: .5rem 0 0; font: .62rem/1.5 "IBM Plex Mono", monospace; }
+  .screenplay-art figcaption[hidden] { display: none; }
+  .screenplay-art figcaption cite { display: block; font: italic 500 .95rem/1.15 "Cormorant Garamond", Georgia, serif; color: var(--writing-title); margin-bottom: .2rem; }
+  .screenplay-art figcaption span { display: block; }
+  .screenplay-details { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; width: auto; min-width: 0; gap: .4rem; }
+  .screenplay-tagline, .screenplay-logline, .screenplay-themes, .screenplay-accolades { margin: 0; }
+  .screenplay-tagline:empty, .screenplay-logline:empty, .screenplay-themes:empty, .screenplay-awards:empty { display: none; }
+  .screenplay-actions { margin-top: auto; padding-top: .65rem; align-self: flex-start; }
+  .screenplay-request { border: 0; padding: .2rem 0; border-radius: 0; }
+  .screenplay-request:hover { background: transparent; text-decoration: underline; text-underline-offset: .2em; }
+  .screenplay-meta-secondary { color: var(--writing-muted); }
+  @media (max-width: 760px) {
+    .screenplay-card { grid-template-columns: minmax(0, 28%) minmax(0, 1fr); column-gap: 1rem; }
+    .screenplay-art .screenplay-poster { max-height: 200px; }
+  }
 </style>
