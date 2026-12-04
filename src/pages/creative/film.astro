@@ -331,18 +331,6 @@ const sortedFilms = films.sort(
             <div class="film-thumbnail">
 
               <div class="film-placeholder">
-                <svg
-                  width="30"
-                  height="30"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.2"
-                  aria-hidden="true"
-                >
-                  <rect x="3" y="3" width="18" height="18" rx="2" />
-                  <path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4" />
-                </svg>
 
                 <span class="placeholder-title">
                   {film.title}
@@ -811,5 +799,16 @@ const sortedFilms = films.sort(
     font-size: 0.65rem;
     padding: 0.4rem 0.6rem;
   }
+}
+/* Match shared creative hero top spacing. */
+.film-page .creative-hero { padding-top: 0; }
+.film-placeholder {
+  background: var(--film-background);
+  border-color: var(--border);
+}
+.placeholder-title { color: var(--film-title); }
+.placeholder-meta { color: var(--film-description); }
+@media (max-width: 760px) {
+  .film-page .creative-title { font-size: clamp(1.5rem, 8.4vw, 3.5rem); }
 }
 </style>

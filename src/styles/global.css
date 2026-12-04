@@ -2870,3 +2870,29 @@ h1 {
   color: #ebdbb2;
   text-shadow: none;
 }
+
+/* Keep the creative catalogue navigation on separate rows on mobile. */
+@media (max-width: 760px) {
+  body:has(.film-page, .screenwriting-page) .global-site-title {
+    top: 1.65rem;
+    left: 1rem;
+    transform: none;
+    font-size: .8rem;
+    letter-spacing: .1em;
+    white-space: nowrap;
+  }
+  body:has(.film-page, .screenwriting-page) .global-site-title:hover {
+    transform: none;
+  }
+  .section-page:is(.film-page, .screenwriting-page) {
+    padding-top: 4.5rem;
+    padding-inline: 1rem;
+  }
+  :is(.film-page, .screenwriting-page) > .back-link {
+    margin-bottom: 1rem;
+    font-size: .85rem;
+  }
+  :is(.film-page, .screenwriting-page) > .creative-hero {
+    margin-top: 1rem;
+  }
+}

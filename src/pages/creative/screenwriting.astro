@@ -1,16 +1,10 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { screenplays, screenplayEmail } from "../../data/screenplays";
-const artworkDates: Record<string, string> = {
-  "Vagabonds": "1886",
-  "She's Got A Way": "c. 1510",
-  "SMOKESCREEN": "c. 1818",
-  "Slim Pickings": "c. 1612–13",
-};
 function artworkLabel(script: (typeof screenplays)[number]) {
   const [rawTitle, artist] = (script.artCredit || "").split(" — ");
-  const date = rawTitle.match(/\s\((\d{4})\)$/);
-  return { title: rawTitle.replace(/\s\(\d{4}\)$/, ""), artist, date: date?.[1] || artworkDates[script.title] };
+  const date = rawTitle.match(/\s\(((?:c\. )?\d{4}(?:s|[–-]\d{2,4})?)\)$/);
+  return { title: date ? rawTitle.slice(0, date.index) : rawTitle, artist, date: date?.[1] };
 }
 const formats = [{ key: "all", label: "All Works" }, { key: "Feature", label: "Features" }, { key: "Short", label: "Shorts" }];
 const statuses = [{ key: "all", label: "All Statuses" }, ...["Completed", "In Review", "In Development", "Concept", "Produced", "Archived"].map(key => ({ key, label: key }))];
@@ -138,8 +132,7 @@ function requestLink(title: string) {
   details[open] .section-chevron { transform:rotate(45deg); }
   .section-chevron { font-size:1.2rem; color:var(--writing-accent); }
   .screenplay-list { display:flex; flex-direction:column; gap:1rem; }
-  .screenplay-card { display:flex; align-items:flex-start; gap:1.75rem; padding:1.75rem 2rem; background:var(--writing-card); border:1px solid var(--border); border-radius:6px; transition:border-color .2s ease; }
-  .screenplay-card:hover { border-color:var(--writing-accent); }
+  .screenplay-card { display:flex; align-items:flex-start; gap:1.75rem; padding:1.75rem 2rem; background:var(--writing-card); border:1px solid var(--border); border-radius:6px; transition:none; }
   .screenplay-details { flex:1; min-width:0; }
   .screenplay-header { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; }
   .screenplay-meta { margin:0 0 .5rem; font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.07em; text-transform:uppercase; color:var(--writing-gold); }
@@ -298,7 +291,7 @@ function requestLink(title: string) {
 
   /* Borderless editorial gallery */
   .screenplay-list { column-gap: clamp(2rem, 5vw, 4.5rem); row-gap: .55rem; }
-  .screenplay-card, .screenplay-card:hover {
+  .screenplay-card {
     background: transparent;
     border: 0;
     border-radius: 0;
@@ -335,7 +328,7 @@ function requestLink(title: string) {
   }
   /* Compact literary catalogue — natural text flow */
   .screenplay-list { column-gap: clamp(1.75rem, 3vw, 3rem); row-gap: .5rem; grid-auto-rows: auto; }
-  .screenplay-card, .screenplay-card:hover {
+  .screenplay-card {
     display: grid; grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
     grid-template-rows: auto; grid-row: auto; column-gap: 1.25rem;
     align-items: stretch; padding: 1.25rem 0; border: 0;
@@ -358,5 +351,21 @@ function requestLink(title: string) {
   @media (max-width: 760px) {
     .screenplay-card { grid-template-columns: minmax(0, 28%) minmax(0, 1fr); column-gap: 1rem; }
     .screenplay-art .screenplay-poster { max-height: 200px; }
+  }
+  /* Match the shared creative hero spacing without extra top padding. */
+  .writing-hero { padding-top: 0; }
+  .screenplay-art figcaption { overflow-wrap: anywhere; }
+  @media (max-width: 760px) {
+    .screenwriting-page .creative-title {
+      font-size: clamp(1.5rem, 8.4vw, 3.5rem);
+    }
+    .screenplay-filters, .screenplay-nav { min-width: 0; max-width: 100%; }
+    .screenplay-filters .screenplay-nav { gap: .35rem; }
+    .screenplay-nav button { padding: .4rem .5rem; font-size: .65rem; }
+    .screenplay-section-heading { gap: .5rem; flex-wrap: wrap; }
+    .section-count { display: inline; }
+    .screenplay-section-heading h2 { min-width: 0; overflow-wrap: anywhere; }
+    .screenplay-details { overflow-wrap: anywhere; }
+    .screenplay-request { max-width: 100%; }
   }
 </style>

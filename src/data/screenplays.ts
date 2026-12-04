@@ -21,7 +21,7 @@ export const screenplays: Screenplay[] = [
   {
     "title": "Vagabonds",
     "poster": "https://pub-572ebe461d354c81b241244275f0b4f2.r2.dev/screenwriting/vagabonds.jpg",
-    "artCredit": "Boy Sitting in the Grass — Émile Bernard",
+    "artCredit": "Boy Sitting in the Grass (1886) — Émile Bernard",
     "year": 2025,
     "format": "Feature",
     "genre": "Drama",
@@ -40,7 +40,7 @@ export const screenplays: Screenplay[] = [
   {
     "title": "She's Got A Way",
     "poster": "https://pub-572ebe461d354c81b241244275f0b4f2.r2.dev/screenwriting/shes-got-a-way.jpg",
-    "artCredit": "Two Women and a Man (Trio) — attributed to Giorgione",
+    "artCredit": "Two Women and a Man (Trio) (c. 1510) — attributed to Giorgione",
     "year": 2025,
     "format": "Feature",
     "genre": "Romance, Comedy",
@@ -58,7 +58,7 @@ export const screenplays: Screenplay[] = [
   {
     "title": "SMOKESCREEN",
     "poster": "https://pub-572ebe461d354c81b241244275f0b4f2.r2.dev/screenwriting/smokescreen.jpeg",
-    "artCredit": "Wanderer above the Sea of Fog — Caspar David Friedrich",
+    "artCredit": "Wanderer above the Sea of Fog (c. 1818) — Caspar David Friedrich",
     "year": 2026,
     "format": "Feature",
     "genre": "Historical Fiction, Romance",
@@ -78,7 +78,7 @@ export const screenplays: Screenplay[] = [
   {
     "title": "Ayahuasca / Vortex",
     "poster": "https://pub-572ebe461d354c81b241244275f0b4f2.r2.dev/screenwriting/ayahuasca-vortex.jpg",
-    "artCredit": "Beach scene — Hermann Seeger",
+    "artCredit": "Two Girls at the Beach (Zwei Mädchen am Strand) (c. 1900s) — Hermann Seeger",
     "year": 2024,
     "format": "Feature",
     "genre": "Drama, Romance, Road Trip Adventure",
@@ -132,7 +132,7 @@ export const screenplays: Screenplay[] = [
   {
     "title": "Slim Pickings",
     "poster": "https://pub-572ebe461d354c81b241244275f0b4f2.r2.dev/screenwriting/slim-pickings.jpg",
-    "artCredit": "Judith Beheading Holofernes — Artemisia Gentileschi",
+    "artCredit": "Judith Beheading Holofernes (c. 1612–13) — Artemisia Gentileschi",
     "year": 2025,
     "format": "Feature",
     "genre": "Suspense, Thriller",
@@ -185,6 +185,7 @@ export const screenplays: Screenplay[] = [
   {
     "title": "CONFESSION",
     "poster": "https://pub-572ebe461d354c81b241244275f0b4f2.r2.dev/screenwriting/confession.jpg",
+    "artCredit": "Surreal eye collage based on Mattia Preti's Diogenes with his Lantern, in Search of an Honest Man (c. 1670) (2026) — Riccardo Bettazzoni",
     "year": 2026,
     "format": "Feature",
     "genre": "Drama, Suspense",
@@ -196,6 +197,7 @@ export const screenplays: Screenplay[] = [
   {
     "title": "SNOWMOBILE",
     "poster": "https://pub-572ebe461d354c81b241244275f0b4f2.r2.dev/screenwriting/snowmobile.jpg",
+    "artCredit": "The Anatomy of Melancholy (2023) — Laura Makabresku",
     "year": 2026,
     "format": "Short",
     "genre": "Romance, Comedy",
@@ -207,6 +209,7 @@ export const screenplays: Screenplay[] = [
   {
     "title": "PLAYIN' JANE",
     "poster": "https://pub-572ebe461d354c81b241244275f0b4f2.r2.dev/screenwriting/playin-jane.jpg",
+    "artCredit": "Mirror, No Exit (2025) — Hana Choi",
     "year": 2026,
     "format": "Short",
     "genre": "Comedy",
@@ -218,6 +221,7 @@ export const screenplays: Screenplay[] = [
   {
     "title": "The Fix",
     "poster": "https://pub-572ebe461d354c81b241244275f0b4f2.r2.dev/screenwriting/the-fix.jpg",
+    "artCredit": "Untitled (c. 2014) — Seung Ah Paik",
     "year": 2025,
     "format": "Short",
     "genre": "Suspense, Psychological Drama",
@@ -257,6 +261,7 @@ export const screenplays: Screenplay[] = [
   {
     "title": "AT THE INTERSECTION",
     "poster": "https://pub-572ebe461d354c81b241244275f0b4f2.r2.dev/screenwriting/at-the-intersection.jpg",
+    "artCredit": "Pieta, Choir of Wailing Midwives (Pijeta, hor babica narikača) (c. 2015) — Dragan Bibin",
     "year": 2025,
     "format": "Short",
     "genre": "Suspense, Medical Drama",
@@ -273,6 +278,7 @@ export const screenplays: Screenplay[] = [
   {
     "title": "POLY",
     "poster": "https://pub-572ebe461d354c81b241244275f0b4f2.r2.dev/screenwriting/poly.jpg",
+    "artCredit": "Serpents (2020) — Gérard DuBois",
     "year": 2025,
     "format": "Short",
     "genre": "Drama, Comedy",
@@ -290,6 +296,7 @@ export const screenplays: Screenplay[] = [
   {
     "title": "The Pit",
     "poster": "https://pub-572ebe461d354c81b241244275f0b4f2.r2.dev/screenwriting/the-pit.jpg",
+    "artCredit": "On the Table (c. 2000s) — Kenne Grégoire",
     "year": 2025,
     "format": "Short",
     "genre": "Comedy",
@@ -338,6 +345,7 @@ export const screenplays: Screenplay[] = [
   {
     "title": "A Casual Interview",
     "poster": "https://pub-572ebe461d354c81b241244275f0b4f2.r2.dev/screenwriting/a-casual-interview.jpg",
+    "artCredit": "Final Scene (2025) — Sam Evans",
     "year": 2022,
     "format": "Short",
     "genre": "Comedy",
@@ -351,6 +359,7 @@ export const screenplays: Screenplay[] = [
   {
     "title": "Anomaly",
     "poster": "https://pub-572ebe461d354c81b241244275f0b4f2.r2.dev/screenwriting/anomaly.jpg",
+    "artCredit": "last call (2023) — Victor Sillue",
     "year": 2020,
     "format": "Short",
     "genre": "Sci-Fi",
@@ -364,6 +373,7 @@ export const screenplays: Screenplay[] = [
   {
     "title": "Les deux",
     "poster": "https://pub-572ebe461d354c81b241244275f0b4f2.r2.dev/screenwriting/les-deux.jpg",
+    "artCredit": "Photograph of puddle reflections of salsa dancers in Washington Square Park (2025) — Matej Sefcik",
     "year": 2020,
     "format": "Short",
     "genre": "Adaptation, Drama",
@@ -376,6 +386,7 @@ export const screenplays: Screenplay[] = [
   {
     "title": "Sir Postman",
     "poster": "https://pub-572ebe461d354c81b241244275f0b4f2.r2.dev/screenwriting/sir-postman.jpg",
+    "artCredit": "Not a Number (2026) — Vitaly Gunaza",
     "year": 2020,
     "format": "Short",
     "genre": "Absurdist, Magical-Realism",
@@ -388,6 +399,7 @@ export const screenplays: Screenplay[] = [
   {
     "title": "Blue",
     "poster": "https://pub-572ebe461d354c81b241244275f0b4f2.r2.dev/screenwriting/blue.jpg",
+    "artCredit": "The Vanishing American Family (2025) — Dadu Shin",
     "year": 2020,
     "format": "Short",
     "genre": "Animation, Drama",
@@ -400,6 +412,7 @@ export const screenplays: Screenplay[] = [
   {
     "title": "Fork in the Road",
     "poster": "https://pub-572ebe461d354c81b241244275f0b4f2.r2.dev/screenwriting/fork-in-the-road.jpg",
+    "artCredit": "Blocking sun (2026) — Mitch Ferrin",
     "year": 2024,
     "format": "Feature",
     "genre": "Romance, Drama",
@@ -417,6 +430,7 @@ export const screenplays: Screenplay[] = [
   {
     "title": "Truth Serum / Starkfield",
     "poster": "https://pub-572ebe461d354c81b241244275f0b4f2.r2.dev/screenwriting/truth-serum-starkfield.jpg",
+    "artCredit": "Life During Wartime (2018) — Bo Bartlett",
     "year": 2023,
     "format": "Feature",
     "genre": "Sci-Fi, Suspense",
@@ -435,6 +449,7 @@ export const screenplays: Screenplay[] = [
   {
     "title": "Sam, the Man I Am",
     "poster": "https://pub-572ebe461d354c81b241244275f0b4f2.r2.dev/screenwriting/sam-the-man-i-am.jpg",
+    "artCredit": "Checkpoint (2026) — Noah Saterstrom",
     "year": 2022,
     "format": "Feature",
     "genre": "Comedy, Mockumentary",
@@ -451,6 +466,7 @@ export const screenplays: Screenplay[] = [
   {
     "title": "Limitations",
     "poster": "https://pub-572ebe461d354c81b241244275f0b4f2.r2.dev/screenwriting/limitations.jpg",
+    "artCredit": "Apollo lunar EVA spacesuit prototype, Project Apollo (1963) — NASA",
     "year": 2019,
     "format": "Feature",
     "genre": "Sci-Fi",
